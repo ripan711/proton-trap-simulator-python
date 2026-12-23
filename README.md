@@ -1,4 +1,5 @@
 # Proton trap nonlinearity
+Ripan Biswas | Python and Streamlit | Version 1.3.1
 
 How does trap nonlinearity affect the measured free neutron lifetime in the BL2 experiment?
 
