@@ -1,0 +1,15 @@
+case_id: 4
+trap:
+  kind: mark_iii
+  central_electrodes: 2
+  door_start_electrode: 1
+simulation:
+  n_vertices: 1000
+  seed: 711
+  trajectory_mode: chapter5_rk4
+  event_sampling_mode: thesis_validated
+  source_domain_mode: strict
+  allow_spatial_completion: false
+  divergence_angle_rad: 0.0021
+  upstream_radius_mm: 3.31
+  max_field_steps: 100000

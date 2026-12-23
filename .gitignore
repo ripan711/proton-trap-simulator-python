@@ -1,0 +1,92 @@
+# macOS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+
+# Generated outputs
+outputs/
+artifacts/generated/
+*.log
+
+# Private or release-controlled scientific inputs
+# These files are included only in the private validation bundle, not in the public Git history.
+data/private_reference/**
+!data/private_reference/README.md
+
+# Large raw image files and Igor experiments
+*.pxp
+*.uxp
+*.ibw
+*.gel
+*.tif
+*.tiff
+*.dat
+*.gz
+*.csv
+*.tsv
+*.npy
+*.npz
+*.txt
+*.xlsx
+*.xls
+*.ipf
+*.zip
+*.pdf
+*.json
+*.toml
+*.png
+*.jpg
+*.webp
+*.sqlite*
+*.parquet
+*.h5
+*.env
+.env*
+data/*
+!data/public_demo/
+!data/public_demo/metadata.json
+!data/public_demo/synthetic_beam.npy
+!data/public_demo/bfield/
+!data/public_demo/bfield/BL2Bfield0[0-8].txt
+!requirements.txt
+!pyproject.toml
+!.streamlit/config.toml
+reports/
+private/
+restricted_inputs_not_bundled/
+.ipynb_checkpoints/
+!Nico2005.tsv
+!overview.png
+
+# Screenshots from the bundled example
+!docs/screenshots/01-overview.png
+!docs/screenshots/00-full-overview.png
+!docs/screenshots/02-trap-potential.png
+!docs/screenshots/03-potential-map.png
+!docs/screenshots/04-magnetic-field.png
+!docs/screenshots/05a-background-selection.png
+!docs/screenshots/05-beam-and-profile.png
+!docs/screenshots/06-recoil-spectrum.png
+!docs/screenshots/07-monte-carlo.png
+!docs/screenshots/08-event-diagnostics.png
+!docs/screenshots/09c-3d.png
+!docs/screenshots/09b-orbit.png
+!docs/screenshots/10-length-scan.png
+!docs/screenshots/11-rate-ratios.png

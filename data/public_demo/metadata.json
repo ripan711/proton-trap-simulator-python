@@ -1,0 +1,33 @@
+{
+  "warning": "Synthetic demonstration data; not measurement or production field data.",
+  "synthetic_beam_shape": [
+    101,
+    101
+  ],
+  "synthetic_beam_pixel_size_mm": 0.2,
+  "synthetic_beam_generator": "scripts/generate_public_beam.py",
+  "synthetic_beam_note": "Deterministic circular profile with a removable planar background and zero signal beyond 5 mm radius.",
+  "synthetic_field_shape": [
+    17,
+    9,
+    400
+  ],
+  "synthetic_field_generator": "scripts/generate_public_field.py",
+  "synthetic_field_note": "Deterministic artificial axisymmetric paraxial solenoid field; not fitted to or derived from BL2 data.",
+  "synthetic_field_files": [
+    "bfield/BL2Bfield00.txt",
+    "bfield/BL2Bfield01.txt",
+    "bfield/BL2Bfield02.txt",
+    "bfield/BL2Bfield03.txt",
+    "bfield/BL2Bfield04.txt",
+    "bfield/BL2Bfield05.txt",
+    "bfield/BL2Bfield06.txt",
+    "bfield/BL2Bfield07.txt",
+    "bfield/BL2Bfield08.txt"
+  ],
+  "synthetic_beam_origin_px": [
+    50,
+    50
+  ],
+  "synthetic_beam_background": "135.7 + 0.18 x - 0.11 y in zero-based pixel indices"
+}

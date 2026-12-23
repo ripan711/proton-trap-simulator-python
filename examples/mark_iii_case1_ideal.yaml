@@ -1,0 +1,12 @@
+case_id: 1
+trap:
+  kind: mark_iii
+  central_electrodes: 2
+simulation:
+  n_vertices: 1000
+  seed: 711
+  trajectory_mode: chapter5_rk4
+  event_sampling_mode: thesis_validated
+  source_domain_mode: strict
+  allow_spatial_completion: false
+  max_field_steps: 100000
