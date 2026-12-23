@@ -1,10 +1,12 @@
 # Proton trap nonlinearity
 
-How many more protons do we trap when we ground one more electrode?
+How does trap nonlinearity affect the measured free neutron lifetime in the BL2 experiment?
 
-I studied this question for the beam neutron lifetime experiment during my PhD at Tulane. A longer trap gives neutrons more room to decay. The number of trapped protons should then rise linearly with length. In a real trap the mirror moves through a magnetic field that varies along the beam. Even a small change in confinement can affect the slope used to extract the neutron lifetime.
+I studied this question as part of my PhD research at Tulane University, working on the BL2 neutron lifetime experiment at the National Institute of Standards and Technology (NIST).
 
-This Python project follows proton guiding centers through a segmented trap. The Streamlit dashboard lets you move the electrodes, inspect the fields, and compare the trapped fraction with an ideal reference at each length.
+A free neutron is unstable and decays into a proton, an electron, and an electron antineutrino with a mean lifetime of about 880 seconds. The BL2 experiment measures this lifetime by passing a cold neutron beam through a segmented quasi-Penning trap, counting the trapped decay protons, and determining the number of neutrons within a well-defined decay volume. Ideally, the ratio of proton to neutron count rates should increase linearly with trap length. However, small magnetic field variations near the ends of the trap, finite neutron beam divergence, and slight variations in electrode and spacer dimensions cause departures from this linear relationship, known as **trap nonlinearity**.
+
+I developed this Python project to investigate these effects using Monte Carlo simulations that track proton guiding-center trajectories through the segmented trap and to calculate the corresponding neutron lifetime corrections for both the Mark II and Mark III traps. The project includes an interactive Streamlit dashboard that allows you to modify trap geometry, adjust experimental parameters, visualize proton trajectories, and explore how individual systematic effects contribute to trap nonlinearity.
 
 [Full dashboard](docs/screenshots/00-full-overview.png) · [Length scan](docs/screenshots/10-length-scan.png) · [Equations and assumptions](METHODS.md) · [All screenshots](#screenshots)
 
