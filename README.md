@@ -1,6 +1,8 @@
 # Proton trap nonlinearity
 Ripan Biswas | Python and Streamlit | Version 1.3.1
 
+[![Simulation checks](https://github.com/ripan711/proton-trap-simulator-python/actions/workflows/tests.yml/badge.svg)](https://github.com/ripan711/proton-trap-simulator-python/actions/workflows/tests.yml)
+
 How does trap nonlinearity affect the measured free neutron lifetime in the BL2 experiment?
 
 I studied this question as part of my PhD research at Tulane University, working on the BL2 neutron lifetime experiment at the National Institute of Standards and Technology (NIST).
@@ -13,6 +15,18 @@ I developed this Python project to investigate these effects using Monte Carlo s
 
 ![Mark II electrode layout and a 10,000-vertex run](docs/screenshots/01-overview.png)
 
+## At a glance
+
+| Part | What is in it |
+| --- | --- |
+| Physics | Bertram solution for the electric potential, a mapped magnetic field, the neutron decay recoil spectrum and guiding-center motion with fourth-order Runge-Kutta steps |
+| Traps | Mark II and Mark III, with nominal or individual electrode lengths |
+| Study cases | Eleven combinations of field, beam profile, divergence and electrode lengths, so their effects can be compared |
+| Speed | 10,000 protons in 3.13 seconds for the run shown here |
+| Dashboard | Ten workspaces, from the electrode layout to the corrected rate ratios |
+| Records | Seed, settings and input hashes saved with the run history |
+| Tests | 125 tests, run by GitHub on Python 3.11 and 3.12 after every push |
+
 ## One run from start to finish
 
 I used the Mark II dimensions from [Nico et al.](Nico2005.tsv) with five grounded electrodes and 800 V on both ends. Case 5 samples a divergent beam and follows the calculated magnetic field. The public example uses **synthetic field maps and a synthetic beam image**. The count below illustrates the simulation and carries no experimental lifetime result.
@@ -24,6 +38,56 @@ I used the Mark II dimensions from [Nico et al.](Nico2005.tsv) with five grounde
 ![Energy and radius distributions with simulated proton outcomes](docs/screenshots/08-event-diagnostics.png)
 
 The shaded regions mark the mirror, grounded electrodes and door. The lower plots show where each proton was born. The transverse scale in the 3D view is enlarged.
+
+## How the simulation works
+
+### Build the trap
+
+![Magnetic field, potential, electrodes and beam for the Mark II trap](overview.png)
+
+Three electrodes at each end sit at 800 V and the five between them are grounded. This makes a flat valley with a hill on either side. A proton from neutron decay has at most 751 eV, so one born on the valley floor cannot climb out. The magnetic field keeps it close to the axis.
+
+| Potential inside the electrodes | Field along the trap |
+| --- | --- |
+| [![Electrostatic potential inside the Mark II electrodes](docs/screenshots/02-trap-potential.png)](docs/screenshots/02-trap-potential.png) | [![Magnetic field along the axis and off axis](docs/screenshots/04-magnetic-field.png)](docs/screenshots/04-magnetic-field.png) |
+
+The field starts at 3.2 T, stays near 4.6 T through the trap and falls to 4.3 T at the upstream end. Those weaker ends are one source of the nonlinearity.
+
+### Find where the protons start
+
+A proton starts where a neutron decays, so the beam image sets the starting points. I mark four background regions around the beam, fit a plane to them and subtract it. The corrected image is averaged in rings to get the radial profile.
+
+| Background regions | Before and after subtraction |
+| --- | --- |
+| [![Four background regions marked around the beam](docs/screenshots/05a-background-selection.png)](docs/screenshots/05a-background-selection.png) | [![Beam images and the radial profile](docs/screenshots/05-beam-and-profile.png)](docs/screenshots/05-beam-and-profile.png) |
+
+The decay spectrum sets the energy. It ends at 751 eV and has a mean of 357 eV. With both in place, the Monte Carlo page is ready to run.
+
+| Proton recoil energy | The run |
+| --- | --- |
+| [![Recoil energy spectrum for neutron decay](docs/screenshots/06-recoil-spectrum.png)](docs/screenshots/06-recoil-spectrum.png) | [![Monte Carlo settings and event counts](docs/screenshots/07-monte-carlo.png)](docs/screenshots/07-monte-carlo.png) |
+
+### Follow them through the trap
+
+| Where 10,000 protons were born | One trapped proton |
+| --- | --- |
+| [![Birth positions inside the electrodes, colored by outcome](docs/screenshots/09c-3d.png)](docs/screenshots/09c-3d.png) | [![Guiding center of a trapped proton](docs/screenshots/09b-orbit.png)](docs/screenshots/09b-orbit.png) |
+
+On the left, green protons stayed in the trap. Red ones left downstream and orange ones left upstream. Look at the orange patch inside the mirror. Those protons were born high on the mirror hill with enough energy to cross the whole trap and go over the door.
+
+On the right is a single trapped proton. The dashboard plays its motion as an animation. It turns back at one end after about 0.07 microseconds and at the other after about 0.79 microseconds.
+
+### Measure the nonlinearity
+
+![Trapped fraction, fit residuals and correction factors for eight trap lengths](docs/screenshots/10-length-scan.png)
+
+The length scan is the main use of the program. It covers eight trap lengths, from three to ten grounded electrodes, and runs each one again with an ideal trap. That is 160,000 simulated decays. In the top plot the points sit close to a straight line. The middle plot takes the line away so the small departures can be seen. The bottom plot gives the correction factor at each length.
+
+With 10,000 decays per point, six of the eight factors agree with 1 within one error bar. This quick scan shows the method. A correction to a measured lifetime needs many more protons.
+
+<p align="center"><a href="docs/screenshots/11-rate-ratios.png"><img src="docs/screenshots/11-rate-ratios.png" width="620" alt="Rate ratio worksheet with invented practice data"></a></p>
+
+The last page applies the factors to measured count ratios, fits the slope again and reports the change in lifetime. The ratios in this picture are invented for practice.
 
 ## Run locally
 
